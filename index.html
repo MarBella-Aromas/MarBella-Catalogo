@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarBella Aromas — Catálogo Interactivo & Stock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --beige: #F2EAE0;
+      --sand: #E6D8C7;
+      --surface: #FFFFFF;
+      --ink: #3B312B;
+      --muted: #75675E;
+      --gold: #B6925C;
+      --gold-dark: #9B7844;
+      --gold-soft: #EFE5D5;
+      --border: #E6DDD2;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1DA851;
+      --sage: #4F6D5A;
+      --warn: #A86B1F;
+      --danger: #A63A3A;
+      --shadow: 0 10px 28px rgba(59, 49, 43, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--beige) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 16px 124px;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* Hero editorial */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .hero-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn-admin {
+      border: 1px solid var(--sand);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .btn-admin:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .btn-admin.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .hero-kicker {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Banner Admin */
+    .admin-banner {
+      display: none;
+      background: var(--ink);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+    .admin-banner.open { display: flex; }
+    .admin-banner-stats strong { color: var(--gold-soft); }
+    .admin-banner-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-ghost-light {
+      background: rgba(255,255,255,0.12);
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Controles */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box { flex: 1 1 260px; }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--gold); background: #fff; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip:hover { border-color: var(--gold); }
+    .chip.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Grilla de tarjetas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--beige);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .photo-wrap:hover img { transform: scale(1.03); }
+
+    .photo-note-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(59, 49, 43, 0.82);
+      color: var(--cream);
+      border: 1px solid rgba(239, 229, 213, 0.45);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .photo-note-btn:hover { background: var(--ink); }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .cat-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .prod-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.52rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .prod-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .price-pill { font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+
+    .stock-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid var(--sand);
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+    .stock-pill.ok { background: #E9F2EC; border-color: #BDD5C5; color: var(--sage); }
+    .stock-pill.low { background: #FDF3E4; border-color: #E7C896; color: var(--warn); }
+    .stock-pill.out { background: #FCEAEA; border-color: #E8BCBC; color: var(--danger); }
+
+    .toggle-btn {
+      margin-top: auto;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toggle-btn:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .toggle-arrow { transition: transform 0.2s ease; }
+    .card.open .toggle-arrow { transform: rotate(180deg); }
+
+    .details {
+      display: none;
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+    .card.open .details { display: block; }
+
+    .variant-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .variant-item:last-child { margin-bottom: 0; }
+    .variant-info { flex: 1 1 175px; min-width: 0; }
+    .variant-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; flex-wrap: wrap; }
+    .variant-sub { color: var(--muted); font-size: 0.79rem; margin-top: 3px; }
+
+    .variant-controls-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .qty-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-soft); }
+    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qty-val { min-width: 20px; text-align: center; font-weight: 700; font-size: 0.9rem; }
+
+    .admin-variant-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 9px;
+      padding: 3px 6px;
+      font-size: 0.75rem;
+    }
+    .admin-variant-row input {
+      width: 50px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 4px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .admin-price-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .admin-price-inline input {
+      width: 82px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Barra flotante de pedido / WhatsApp */
+    .order-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: min(1020px, calc(100% - 24px));
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 12px 18px;
+      box-shadow: 0 14px 36px rgba(59, 49, 43, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 900;
+    }
+    .order-summary { font-size: 0.9rem; flex: 1 1 260px; }
+    .order-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-copy {
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: var(--gold); color: #fff; }
+    .btn-wa {
+      border: none;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-wa:hover { background: var(--whatsapp-dark); }
+    .btn-deduct {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--cream);
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-clear {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* Modales y Drawers */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 27, 23, 0.72);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(2px);
+    }
+    .overlay.open { display: flex; }
+    .overlay.drawer { justify-content: flex-end; padding: 0; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .drawer-card {
+      background: var(--cream);
+      border-left: 1px solid var(--border);
+      width: 100%;
+      max-width: 490px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .drawer-head {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-box h3 { font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+    .panel-box p { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+    .input-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+    .photo-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+    .pill-mini {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .pill-mini.local { background: #E4EFE8; color: var(--sage); }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: all 0.22s ease;
+      z-index: 1200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .order-bar { padding: 12px; }
+      .order-actions { width: 100%; }
+      .order-actions > * { flex: 1; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-topbar">
+        <span class="hero-badge">100% cera artesanal · CABA</span>
+        <div class="admin-actions">
+          <button type="button" class="btn-admin" id="adminToggleBtn" onclick="handleAdminButtonClick()">
+            <span id="adminLockLabel">🔒 Modo Admin</span>
+          </button>
+        </div>
+      </div>
+      <div class="brand">MarBella Aromas</div>
+      <div class="hero-kicker">Catálogo de productos</div>
+      <div class="hero-sub">Stock disponible</div>
+      <p class="hero-desc">Conocé nuestros productos, precios y opciones disponibles</p>
+    </header>
+
+    <section class="admin-banner" id="adminBanner" aria-live="polite">
+      <div class="admin-banner-stats">
+        <strong>● Modo Admin activo</strong> · Stock total: <span id="adminTotalUnits">0</span> u. · Valor estimado: <span id="adminTotalValue">$0</span>
+      </div>
+      <div class="admin-banner-btns">
+        <button type="button" class="btn-gold" onclick="openAdminDrawer()">Panel Admin (Fotos / PIN / JSON / Historial)</button>
+        <button type="button" class="btn-ghost-light" onclick="lockAdminMode()">Bloquear</button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Buscador y filtros">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Buscar por producto, fragancia, presentación o color..." autocomplete="off" />
+      </div>
+      <div class="filters" id="categoryFilters"></div>
+    </section>
+
+    <main class="grid" id="catalogGrid"></main>
+
+    <footer>
+      Stock sujeto a disponibilidad al momento de confirmar el pedido
+    </footer>
+  </div>
+
+  <!-- Barra flotante de pedido / WhatsApp (mismo formato que el adjunto) -->
+  <div class="order-bar" id="orderBar">
+    <div class="order-summary" id="orderSummary">
+      Seleccioná variantes en las tarjetas para armar tu pedido.
+    </div>
+    <div class="order-actions">
+      <button type="button" class="btn-copy" id="copyOrderBtn" onclick="copyWhatsAppSummary()">Copiar resumen WhatsApp</button>
+      <a class="btn-wa" id="waLinkBtn" href="#" target="_blank" rel="noopener" onclick="handleWaClick(event)">Enviar por WhatsApp</a>
+      <button type="button" class="btn-deduct" id="deductOrderBtn" style="display:none;" onclick="deductOrderFromStock()">Restar del stock</button>
+      <button type="button" class="btn-clear" onclick="clearOrder()">Limpiar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Resumen copiado para WhatsApp</div>
+
+  <!-- Lightbox de foto -->
+  <div class="overlay lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Vista ampliada" />
+  </div>
+
+  <!-- Modal PIN Admin -->
+  <div class="overlay" id="pinModal" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;">Modo Administrador</h2>
+        <button type="button" class="qty-btn" onclick="closePinModal()">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">
+        Ingresá el PIN numérico para editar stock, precios y respaldos. (Por defecto: <strong>1234</strong>)
+      </p>
+      <form id="pinForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input id="pinInput" type="password" inputmode="numeric" class="input-field" placeholder="Ingresá tu PIN" required />
+        <p id="pinError" style="display:none;color:var(--danger);font-size:0.82rem;font-weight:600;">PIN incorrecto. Intentá nuevamente.</p>
+        <button type="submit" class="btn-gold" style="padding:11px;">Desbloquear</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Aviso Etiqueta -->
+  <div class="overlay" id="labelNoticeModal" onclick="if(event.target===this)closeLabelNoticeModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;">Nota de revisión de etiqueta</h2>
+        <button type="button" class="qty-btn" onclick="closeLabelNoticeModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.55;">
+        En la foto grupal <strong>VELAS INTENCIONES.jpg</strong>, se recomienda revisar el espaciado del lettering en <strong>Gratitud</strong> y unificar el interlineado de <em>MARBELLA AROMAS</em> antes de imprimir nuevas etiquetas.
+      </p>
+    </div>
+  </div>
+
+  <!-- Drawer Panel Admin -->
+  <div class="overlay drawer" id="adminDrawer" onclick="if(event.target===this)closeAdminDrawer()">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;">Control Interno</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;">Panel de Administrador</h2>
+        </div>
+        <button type="button" class="qty-btn" onclick="closeAdminDrawer()">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="panel-box">
+          <h3>Cambiar PIN de Administrador</h3>
+          <div style="display:flex;gap:8px;">
+            <input id="newPinInput" type="password" inputmode="numeric" class="input-field" placeholder="Nuevo PIN (mín. 4 dígitos)" />
+            <button type="button" class="btn-gold" onclick="changeAdminPin()">Guardar</button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Respaldo de Stock y Precios (JSON)</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-gold" onclick="exportBackupJSON()">Exportar JSON</button>
+            <label class="btn-admin" style="cursor:pointer;">
+              Importar JSON
+              <input type="file" accept="application/json" onchange="importBackupJSON(event)" style="display:none;" />
+            </label>
+            <button type="button" class="btn-clear" onclick="resetToInitialStock()">Restaurar base</button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>Fotografías del Catálogo (CDN + Respaldo local)</h3>
+            <button type="button" class="btn-clear" style="padding:4px 9px;font-size:0.75rem;" onclick="clearCustomPhotos()">Limpiar</button>
+          </div>
+          <p>Las imágenes usan CDN GitHub por defecto. Podés cargar fotos locales como respaldo en este navegador.</p>
+          <label class="btn-admin" style="cursor:pointer;justify-content:center;">
+            Seleccionar fotos locales
+            <input type="file" accept="image/*" multiple onchange="handleLocalPhotosUpload(event)" style="display:none;" />
+          </label>
+          <div id="photoMapStatus" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;"></div>
+        </div>
+
+        <div class="panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>Historial de Stock</h3>
+            <button type="button" class="btn-clear" style="padding:4px 9px;font-size:0.75rem;" onclick="clearStockLog()">Limpiar</button>
+          </div>
+          <div id="stockLogList" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PIN = '1234';
+    const GOOGLE_SHEET_CSV_URL =
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vTYuon8kMf6selFmBJwiD6J7Iwjc9DWxcmePVac_Yog6G3fdkSNxWgNCGoUfMzk8qguHlBmu45G-Hik/pub?output=csv';
+    const STORAGE_KEYS = {
+      PRODUCTS: 'marbella_products_v2',
+      PIN: 'marbella_admin_pin_v1',
+      LOG: 'marbella_stock_log_v1',
+      PHOTOS: 'marbella_custom_photos_v1',
+    };
+
+    const PHOTO_MAP = {
+      'VELAS DESTELLO.jpg': {
+        label: 'Vela Destello Dorado/Plateado',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/VELAS%20DESTELLO.jpg',
+      },
+      'VELA LUCERO.jpg': {
+        label: 'Vela Lucero',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/VELA%20LUCERO.jpg',
+      },
+      'VELA REFLEJO.jpg': {
+        label: 'Vela Reflejo',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/VELA%20REFLEJO.jpg',
+      },
+      'VELA RESPLANDOR.jpg': {
+        label: 'Vela Resplandor',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/VELA%20RESPLANDOR.jpg',
+      },
+      'DIFUSORES HOME GLASS.jpg': {
+        label: 'Difusor Home Glass 150 ml',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/DIFUSORES%20HOME%20GLASS.jpg',
+      },
+      'VELAS INTENCIONES.jpg': {
+        label: 'Velas Intenciones 320 ml',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/VELAS%20INTENCIONES.jpg',
+      },
+      'VELA ECLIPSE.jpg': {
+        label: 'Vela Eclipse 320 ml',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/VELA%20ECLIPSE.jpg',
+      },
+      'VELAS FLOWERS.jpg': {
+        label: 'Vela Flower Grande - Margarita',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/VELAS%20FLOWERS.jpg',
+      },
+      'HOME SPRAY.jpg': {
+        label: 'Home Spray 250 ml',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/HOME%20SPRAY.jpg',
+      },
+      'DIFUSOR HOME.jpg': {
+        label: 'Difusor Home 125 ml',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/DIFUSOR%20HOME.jpg',
+      },
+      'DIFUSORES AUTOMOVIL.jpg': {
+        label: 'Difusor Automovil',
+        url: 'https://cdn.jsdelivr.net/gh/MarBella-Aromas/MarBella-Catalogo@main/DIFUSORES%20AUTOMOVIL.jpg',
+      },
+    };
+
+    // Catálogo base exacto según planilla image_a445cb.png (variantes disponibles sin duplicados)
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'vela-destello-burbujas',
+        name: 'Vela Destello Dorado/Plateado (Burbujas)',
+        category: 'Velas',
+        description: 'Vela artesanal en vaso con burbujas (dorado o plateado).',
+        photoKey: 'VELAS DESTELLO.jpg',
+        price: 18000,
+        variants: [
+          { id: 'vd-01', aroma: 'FLORES BLANCAS', presentation: 'VASO CON BURBUJAS', color: 'DORANDO', stock: 1, price: 18000 },
+          { id: 'vd-02', aroma: 'PAPAYA & MELON', presentation: 'VASO CON BURBUJAS', color: 'DORANDO', stock: 1, price: 18000 },
+          { id: 'vd-03', aroma: 'TE VERDE & PEPINO', presentation: 'VASO CON BURBUJAS', color: 'DORANDO', stock: 1, price: 18000 },
+          { id: 'vd-04', aroma: 'ASAD BOURBON', presentation: 'VASO CON BURBUJAS', color: 'PLATEADO', stock: 1, price: 18000 },
+          { id: 'vd-05', aroma: 'YARA', presentation: 'VASO CON BURBUJAS', color: 'PLATEADO', stock: 1, price: 18000 },
+        ],
+      },
+      {
+        id: 'vela-lucero',
+        name: 'Vela Lucero',
+        category: 'Velas',
+        description: 'Vela artesanal en vaso facetado geométrico.',
+        photoKey: 'VELA LUCERO.jpg',
+        price: 17000,
+        variants: [
+          { id: 'vl-01', aroma: 'COCO & LIMÓN', presentation: 'VASO FACETADO GEOMETRICO', color: 'AMBAR / DORADO', stock: 1, price: 17000 },
+        ],
+      },
+      {
+        id: 'vela-reflejo',
+        name: 'Vela Reflejo',
+        category: 'Velas',
+        description: 'Vela artesanal en vaso acanalado vertical.',
+        photoKey: 'VELA REFLEJO.jpg',
+        price: 17000,
+        variants: [
+          { id: 'vr-01', aroma: 'COCO & LIMÓN', presentation: 'VASO ACANALADO VERTICAL', color: 'GRAY / PLATEADO', stock: 1, price: 17000 },
+          { id: 'vr-02', aroma: 'PAPAYA & MELON', presentation: 'VASO ACANALADO VERTICAL', color: 'GRAY / PLATEADO', stock: 1, price: 17000 },
+          { id: 'vr-03', aroma: 'SANDALO HINDÚ', presentation: 'VASO ACANALADO VERTICAL', color: 'GRAY / PLATEADO', stock: 1, price: 17000 },
+          { id: 'vr-04', aroma: 'TE VERDE & PEPINO', presentation: 'VASO ACANALADO VERTICAL', color: 'GRAY / PLATEADO', stock: 1, price: 17000 },
+        ],
+      },
+      {
+        id: 'vela-resplandor',
+        name: 'Vela Resplandor',
+        category: 'Velas',
+        description: 'Vela artesanal en vaso con arabescos.',
+        photoKey: 'VELA RESPLANDOR.jpg',
+        price: 16500,
+        variants: [
+          { id: 'vres-01', aroma: 'FLORES BLANCAS', presentation: 'VASO CON ARABESCOS', color: 'AMBAR / DORADO', stock: 1, price: 16500 },
+        ],
+      },
+      {
+        id: 'difusor-home-glass',
+        name: 'Difusor Home Glass',
+        category: 'Difusores',
+        description: 'Difusor Home Glass en envase de vidrio cuadrado y redondo de 150 ml.',
+        photoKey: 'DIFUSORES HOME GLASS.jpg',
+        price: 16000,
+        variants: [
+          { id: 'dhg-01', aroma: 'COCO', presentation: 'ENVASE VIDRIO CUADRADO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-02', aroma: 'COCO & LIMÓN', presentation: 'ENVASE VIDRIO CUADRADO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-03', aroma: 'FRESIAS', presentation: 'ENVASE VIDRIO CUADRADO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-04', aroma: 'PAPAYA & MELON', presentation: 'ENVASE VIDRIO CUADRADO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-05', aroma: 'RALPH', presentation: 'ENVASE VIDRIO CUADRADO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-06', aroma: 'TE VERDE & PEPINO', presentation: 'ENVASE VIDRIO CUADRADO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-07', aroma: 'YARA', presentation: 'ENVASE VIDRIO CUADRADO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-08', aroma: 'ASAD BOURBON', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-09', aroma: 'COCO & LIMÓN', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-10', aroma: 'FLORES BLANCAS', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-11', aroma: 'RALPH', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-12', aroma: 'SANDALO HINDÚ', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-13', aroma: 'SANTAL 33', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-14', aroma: 'TE VERDE & PEPINO', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-15', aroma: 'WANNA', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+          { id: 'dhg-16', aroma: 'YARA', presentation: 'ENVASE VIDRIO REDONDO 150 ml', color: 'TRANSPARENTE', stock: 1, price: 16000 },
+        ],
+      },
+      {
+        id: 'vela-abundancia',
+        name: 'Vela Abundancia',
+        category: 'Velas',
+        description: 'Vela artesanal línea Intenciones en vaso de vidrio 320 ml.',
+        photoKey: 'VELAS INTENCIONES.jpg',
+        price: 15000,
+        variants: [
+          { id: 'va-01', aroma: 'ABUNDANCIA', presentation: 'VASO VIDRIO 320 ml', color: 'TRANSPARENTE', stock: 1, price: 15000 },
+        ],
+      },
+      {
+        id: 'vela-armonia',
+        name: 'Vela Armonía',
+        category: 'Velas',
+        description: 'Vela artesanal línea Intenciones en vaso de vidrio 320 ml.',
+        photoKey: 'VELAS INTENCIONES.jpg',
+        price: 15000,
+        variants: [
+          { id: 'varm-01', aroma: 'ARMONIA', presentation: 'VASO VIDRIO 320 ml', color: 'TRANSPARENTE', stock: 2, price: 15000 },
+        ],
+      },
+      {
+        id: 'vela-calma',
+        name: 'Vela Calma',
+        category: 'Velas',
+        description: 'Vela artesanal línea Intenciones en vaso de vidrio 320 ml.',
+        photoKey: 'VELAS INTENCIONES.jpg',
+        price: 15000,
+        variants: [
+          { id: 'vc-01', aroma: 'CALMA', presentation: 'VASO VIDRIO 320 ml', color: 'TRANSPARENTE', stock: 2, price: 15000 },
+        ],
+      },
+      {
+        id: 'vela-gratitud',
+        name: 'Vela Gratitud',
+        category: 'Velas',
+        description: 'Vela artesanal línea Intenciones en vaso de vidrio 320 ml.',
+        photoKey: 'VELAS INTENCIONES.jpg',
+        price: 15000,
+        variants: [
+          { id: 'vg-01', aroma: 'GRATITUD', presentation: 'VASO VIDRIO 320 ml', color: 'TRANSPARENTE', stock: 1, price: 15000 },
+        ],
+      },
+      {
+        id: 'vela-eclipse',
+        name: 'Vela Eclipse',
+        category: 'Velas',
+        description: 'Vela artesanal en vaso negro de vidrio 320 ml.',
+        photoKey: 'VELA ECLIPSE.jpg',
+        price: 14500,
+        variants: [
+          { id: 've-01', aroma: 'COCO & VAINILLA', presentation: 'VASO VIDRIO 320 ml', color: 'VASO NEGRO', stock: 1, price: 14500 },
+          { id: 've-02', aroma: 'RALPH', presentation: 'VASO VIDRIO 320 ml', color: 'VASO NEGRO', stock: 1, price: 14500 },
+          { id: 've-03', aroma: 'SANDALO HINDÚ', presentation: 'VASO VIDRIO 320 ml', color: 'VASO NEGRO', stock: 1, price: 14500 },
+          { id: 've-04', aroma: 'YARA', presentation: 'VASO VIDRIO 320 ml', color: 'VASO NEGRO', stock: 1, price: 14500 },
+        ],
+      },
+      {
+        id: 'vela-flower-margarita',
+        name: 'Vela Flower Grande - Margarita',
+        category: 'Velas',
+        description: 'Vela artesanal en vaso de vidrio 320 ml con flor.',
+        photoKey: 'VELAS FLOWERS.jpg',
+        price: 12000,
+        variants: [
+          { id: 'vfm-01', aroma: 'FLORES BLANCAS', presentation: 'VASO VIDRIO 320 ml CON FLOR', color: 'FLOR BLANCA Y AMARILLA', stock: 1, price: 12000 },
+          { id: 'vfm-02', aroma: 'GARDENIA', presentation: 'VASO VIDRIO 320 ml CON FLOR', color: 'FLOR BLANCA Y VERDE', stock: 1, price: 12000 },
+          { id: 'vfm-03', aroma: 'FRESIAS', presentation: 'VASO VIDRIO 320 ml CON FLOR', color: 'FLOR VIOLETA Y BLANCO', stock: 1, price: 12000 },
+        ],
+      },
+      {
+        id: 'home-spray-250',
+        name: 'Home Spray (250ml)',
+        category: 'Home Spray',
+        description: 'Home Spray de 250 ml en envase plástico FUME con gatillo.',
+        photoKey: 'HOME SPRAY.jpg',
+        price: 10000,
+        variants: [
+          { id: 'hs-01', aroma: 'ASAD BOURBON', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 2, price: 10000 },
+          { id: 'hs-02', aroma: 'COCO', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 1, price: 10000 },
+          { id: 'hs-03', aroma: 'COCO & LIMÓN', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 1, price: 10000 },
+          { id: 'hs-04', aroma: 'FLORES BLANCAS', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 1, price: 10000 },
+          { id: 'hs-05', aroma: 'FRESIAS', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 1, price: 10000 },
+          { id: 'hs-06', aroma: 'RALPH', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 1, price: 10000 },
+          { id: 'hs-07', aroma: 'SANDALO HINDÚ', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 1, price: 10000 },
+          { id: 'hs-08', aroma: 'WANNA', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 1, price: 10000 },
+          { id: 'hs-09', aroma: 'YARA', presentation: 'ENVASE PLÁSTICO CON GATILLO', color: 'FUME', stock: 2, price: 10000 },
+        ],
+      },
+      {
+        id: 'difusor-home-125',
+        name: 'Difusor Home (125 ml)',
+        category: 'Difusores',
+        description: 'Difusor Home de 125 ml en envase plástico FUME con varillas rattan.',
+        photoKey: 'DIFUSOR HOME.jpg',
+        price: 8000,
+        variants: [
+          { id: 'dh-01', aroma: 'ASAD BOURBON', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 1, price: 8000 },
+          { id: 'dh-02', aroma: 'COCO & LIMÓN', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 2, price: 8000 },
+          { id: 'dh-03', aroma: 'FLORES BLANCAS', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 2, price: 8000 },
+          { id: 'dh-04', aroma: 'RALPH', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 2, price: 8000 },
+          { id: 'dh-05', aroma: 'SANDALO HINDÚ', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 1, price: 8000 },
+          { id: 'dh-06', aroma: 'SANTAL 33', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 1, price: 8000 },
+          { id: 'dh-07', aroma: 'TE VERDE & PEPINO', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 1, price: 8000 },
+          { id: 'dh-08', aroma: 'WANNA', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 1, price: 8000 },
+          { id: 'dh-09', aroma: 'YARA', presentation: 'ENVASE PLÁSTICO + VARILLAS RATTAN', color: 'FUME', stock: 1, price: 8000 },
+        ],
+      },
+      {
+        id: 'difusor-automovil',
+        name: 'Difusor Automovil',
+        category: 'Difusores',
+        description: 'Difusores de automóvil en formatos cilindro, cuadrado, manzanita y esfera.',
+        photoKey: 'DIFUSORES AUTOMOVIL.jpg',
+        price: 6000,
+        variants: [
+          { id: 'da-01', aroma: 'FLORES BLANCAS', presentation: 'CILINDRO 10 ml', color: 'TRANSPARENTE', stock: 1, price: 6000 },
+          { id: 'da-02', aroma: 'PAPAYA & MELON', presentation: 'CILINDRO 10 ml', color: 'TRANSPARENTE', stock: 1, price: 6000 },
+          { id: 'da-03', aroma: 'COCO & LIMÓN', presentation: 'CUADRADO 10 ml', color: 'TRANSPARENTE', stock: 1, price: 6000 },
+          { id: 'da-04', aroma: 'YARA', presentation: 'CUADRADO 10 ml', color: 'TRANSPARENTE', stock: 1, price: 6000 },
+          { id: 'da-05', aroma: 'ASAD BOURBON', presentation: 'MANZANITA 10 ml', color: 'TRANSPARENTE', stock: 1, price: 6000 },
+          { id: 'da-06', aroma: 'YARA', presentation: 'ESFERA 15 ml', color: 'TRANSPARENTE', stock: 1, price: 7000 },
+        ],
+      },
+    ];
+
+    const CATEGORIES = ['Todos', 'Difusores', 'Home Spray', 'Velas'];
+
+    let products = loadProducts();
+    let stockLog = loadLog();
+    let customPhotos = loadCustomPhotos();
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let isAdmin = false;
+    let order = {}; // { `${productId}::${variantId}`: qty }
+    let openCards = new Set(['velas-intenciones']);
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        if (!raw) return structuredClone(INITIAL_PRODUCTS);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || !parsed.length) return structuredClone(INITIAL_PRODUCTS);
+        const baseIds = new Set(INITIAL_PRODUCTS.map((ip) => ip.id));
+        const hasBaseMatch = parsed.some((p) => baseIds.has(p.id));
+        if (!hasBaseMatch) return structuredClone(INITIAL_PRODUCTS);
+        return parsed.map((p) => {
+          const base = INITIAL_PRODUCTS.find((ip) => ip.id === p.id);
+          return {
+            ...base,
+            ...p,
+            photoKey: p.photoKey || base?.photoKey || 'DIFUSOR HOME.jpg',
+            variants: Array.isArray(p.variants) && p.variants.length
+              ? p.variants
+              : structuredClone(base?.variants || []),
+          };
+        });
+      } catch {
+        return structuredClone(INITIAL_PRODUCTS);
+      }
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+      } catch {
+        showToast('No se pudo guardar el stock en el navegador');
+      }
+    }
+
+    function loadLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.LOG);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function appendLog(text) {
+      const now = new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+      stockLog.unshift({ text, time: now });
+      stockLog = stockLog.slice(0, 120);
+      localStorage.setItem(STORAGE_KEYS.LOG, JSON.stringify(stockLog));
+      renderStockLog();
+    }
+
+    function loadCustomPhotos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PHOTOS);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function formatARS(value) {
+      return new Intl.NumberFormat('es-AR', {
+        style: 'currency',
+        currency: 'ARS',
+        maximumFractionDigits: 0,
+      }).format(Number(value) || 0);
+    }
+
+    function fallbackImageDataUri(label) {
+      const safe = String(label || 'MarBella Aromas').replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#F2EAE0"/><rect x="48" y="48" width="704" height="504" rx="28" fill="#FAF6F0" stroke="#E6D8C7" stroke-width="3"/><text x="400" y="255" text-anchor="middle" font-family="Georgia,serif" font-size="44" fill="#3B312B">MarBella Aromas</text><text x="400" y="315" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" fill="#9B7844">${safe}</text><text x="400" y="362" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#75675E">Cargá la foto en Modo Admin → Panel Admin</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function normalizeGitHubImageUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      const blobMatch = url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
+      if (blobMatch) {
+        const [, owner, repo, branch, filePath] = blobMatch;
+        return `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/${filePath}`;
+      }
+      return url;
+    }
+
+    function resolveProductImage(product) {
+      if (product.photoKey && customPhotos[product.photoKey]) {
+        return customPhotos[product.photoKey];
+      }
+      if (product.photoKey && PHOTO_MAP[product.photoKey]?.url) {
+        return normalizeGitHubImageUrl(PHOTO_MAP[product.photoKey].url);
+      }
+      return fallbackImageDataUri(product.photoKey || product.name);
+    }
+
+    function getTotalStock(product) {
+      return (product.variants || []).reduce((sum, v) => sum + (Number(v.stock) || 0), 0);
+    }
+
+    function getStockBadge(stock) {
+      const qty = Number(stock) || 0;
+      if (qty <= 0) return { cls: 'out', label: 'Sin stock' };
+      if (qty <= 12) return { cls: 'low', label: `Bajo stock (${qty} u.)` };
+      return { cls: 'ok', label: `Stock: ${qty} u.` };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById('categoryFilters');
+      wrap.innerHTML = CATEGORIES.map(
+        (cat) => `<button type="button" class="chip ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+      ).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function toggleCard(productId) {
+      if (openCards.has(productId)) openCards.delete(productId);
+      else openCards.add(productId);
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const term = searchQuery.trim().toLowerCase();
+
+      const filtered = products.filter((p) => {
+        const catOk = activeCategory === 'Todos' || p.category === activeCategory;
+        if (!catOk) return false;
+        if (!term) return true;
+        const varText = (p.variants || [])
+          .map((v) => `${v.aroma} ${v.presentation} ${v.color}`)
+          .join(' ')
+          .toLowerCase();
+        return (
+          p.name.toLowerCase().includes(term) ||
+          p.category.toLowerCase().includes(term) ||
+          (p.description || '').toLowerCase().includes(term) ||
+          varText.includes(term)
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">No encontramos productos que coincidan con tu búsqueda.</div>`;
+        updateAdminStats();
+        updateOrderBar();
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((p) => {
+          const totalStock = getTotalStock(p);
+          const badge = getStockBadge(totalStock);
+          const imgSrc = resolveProductImage(p);
+          const fallback = fallbackImageDataUri(p.photoKey || p.name);
+          const isOpen = openCards.has(p.id);
+          const prices = (p.variants || []).map((v) => Number(v.price ?? p.price) || 0);
+          const minPrice = prices.length ? Math.min(...prices) : p.price;
+          const maxPrice = prices.length ? Math.max(...prices) : p.price;
+          const priceLabel = minPrice === maxPrice ? formatARS(minPrice) : `${formatARS(minPrice)} – ${formatARS(maxPrice)}`;
+
+          return `
+            <article class="card ${isOpen ? 'open' : ''}">
+              <div class="photo-wrap" onclick="openLightbox('${imgSrc.replace(/'/g, "\\'")}', '${p.name.replace(/'/g, "\\'")}')">
+                <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />
+                ${
+                  p.photoKey === 'VELAS INTENCIONES.jpg'
+                    ? `<button type="button" class="photo-note-btn" onclick="event.stopPropagation();openLabelNoticeModal()">Aviso etiqueta</button>`
+                    : ''
+                }
+              </div>
+              <div class="card-body">
+                <div class="cat-tag">${p.category}</div>
+                <h2 class="prod-title">${p.name}</h2>
+                <p class="prod-desc">${p.description || ''}</p>
+                <div class="summary-row">
+                  <span class="price-pill">${priceLabel}</span>
+                  <span class="stock-pill ${badge.cls}">${badge.label}</span>
+                </div>
+
+                <button type="button" class="toggle-btn" onclick="toggleCard('${p.id}')">
+                  <span>Ver opciones y fragancias (${(p.variants || []).length})</span>
+                  <span class="toggle-arrow">▾</span>
+                </button>
+
+                <div class="details">
+                  ${(p.variants || [])
+                    .filter((v) => isAdmin || (Number(v.stock) || 0) > 0)
+                    .map((v) => {
+                      const key = `${p.id}::${v.id}`;
+                      const qty = order[key] || 0;
+                      const unitPrice = Number(v.price ?? p.price) || 0;
+                      return `
+                        <div class="variant-item">
+                          <div class="variant-info">
+                            <div class="variant-top">
+                              <span>${v.aroma}</span>
+                              <span>${formatARS(unitPrice)}</span>
+                            </div>
+                            <div class="variant-sub">${v.presentation} · ${v.color} · Disp: ${v.stock} u.</div>
+                            ${
+                              isAdmin
+                                ? `<div class="admin-price-inline">
+                                    <span>Precio $</span>
+                                    <input type="number" min="0" step="500" value="${unitPrice}" onchange="updateVariantPrice('${p.id}','${v.id}',this.value)" />
+                                  </div>`
+                                : ''
+                            }
+                          </div>
+                          <div class="variant-controls-col">
+                            <div class="qty-controls">
+                              <button type="button" class="qty-btn" ${qty <= 0 ? 'disabled' : ''} onclick="changeOrderQty('${p.id}','${v.id}',-1)">−</button>
+                              <span class="qty-val">${qty}</span>
+                              <button type="button" class="qty-btn" ${v.stock <= 0 || qty >= v.stock ? 'disabled' : ''} onclick="changeOrderQty('${p.id}','${v.id}',1)">+</button>
+                            </div>
+                            ${
+                              isAdmin
+                                ? `<div class="admin-variant-row">
+                                    <button type="button" class="qty-btn" style="width:22px;height:22px;font-size:0.85rem;" onclick="adjustVariantStock('${p.id}','${v.id}',-1,'Ajuste')">−</button>
+                                    <input type="number" min="0" value="${v.stock}" onchange="setVariantStockDirect('${p.id}','${v.id}',this.value)" />
+                                    <button type="button" class="qty-btn" style="width:22px;height:22px;font-size:0.85rem;" onclick="adjustVariantStock('${p.id}','${v.id}',1,'Reposición')">+</button>
+                                  </div>`
+                                : ''
+                            }
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      updateAdminStats();
+      updateOrderBar();
+    }
+
+    function changeOrderQty(productId, variantId, delta) {
+      const product = products.find((p) => p.id === productId);
+      const variant = product?.variants?.find((v) => v.id === variantId);
+      if (!product || !variant) return;
+
+      const key = `${productId}::${variantId}`;
+      const current = order[key] || 0;
+      const next = Math.max(0, Math.min(Number(variant.stock) || 0, current + delta));
+      if (next <= 0) delete order[key];
+      else order[key] = next;
+
+      renderCatalog();
+    }
+
+    function clearOrder() {
+      order = {};
+      renderCatalog();
+      showToast('Pedido limpiado');
+    }
+
+    function buildWhatsAppSummary() {
+      const entries = Object.entries(order).filter(([, qty]) => qty > 0);
+      if (!entries.length) return { text: '', units: 0, total: 0 };
+
+      let units = 0;
+      let total = 0;
+      const lines = ['Hola MarBella Aromas, quiero hacer este pedido:'];
+
+      for (const [key, qty] of entries) {
+        const [productId, variantId] = key.split('::');
+        const product = products.find((p) => p.id === productId);
+        const variant = product?.variants?.find((v) => v.id === variantId);
+        if (!product || !variant) continue;
+        const unit = Number(variant.price ?? product.price) || 0;
+        const subtotal = unit * qty;
+        units += qty;
+        total += subtotal;
+        lines.push(`• ${qty}x ${product.name} — ${variant.aroma} (${variant.presentation}, ${variant.color}) = ${formatARS(subtotal)}`);
+      }
+      lines.push(`Total estimado: ${formatARS(total)}`);
+      return { text: lines.join('\n'), units, total };
+    }
+
+    function updateOrderBar() {
+      const summaryEl = document.getElementById('orderSummary');
+      const waBtn = document.getElementById('waLinkBtn');
+      const deductBtn = document.getElementById('deductOrderBtn');
+      const { text, units, total } = buildWhatsAppSummary();
+
+      deductBtn.style.display = isAdmin && units > 0 ? 'inline-flex' : 'none';
+
+      if (!units) {
+        summaryEl.innerHTML = 'Seleccioná variantes en las tarjetas para armar tu pedido.';
+        waBtn.href = '#';
+        return;
+      }
+
+      summaryEl.innerHTML = `Pedido: <strong>${units} u.</strong> · Total estimado: <strong>${formatARS(total)}</strong>`;
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+
+    function copyWhatsAppSummary() {
+      const { text } = buildWhatsAppSummary();
+      if (!text) {
+        showToast('Agregá al menos una variante al pedido');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Resumen copiado para WhatsApp');
+    }
+
+    function handleWaClick(event) {
+      const { text } = buildWhatsAppSummary();
+      if (!text) {
+        event.preventDefault();
+        showToast('Agregá al menos una variante al pedido');
+      }
+    }
+
+    // Modo Admin y PIN
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEYS.PIN) || DEFAULT_PIN;
+    }
+
+    function requireAdmin() {
+      if (isAdmin) return true;
+      openPinModal();
+      return false;
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdmin) openAdminDrawer();
+      else openPinModal();
+    }
+
+    function openPinModal() {
+      document.getElementById('pinError').style.display = 'none';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(() => document.getElementById('pinInput')?.focus(), 40);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.remove('open');
+    }
+
+    document.getElementById('pinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === getAdminPin()) {
+        isAdmin = true;
+        closePinModal();
+        renderCatalog();
+        showToast('Modo Administrador desbloqueado');
+      } else {
+        document.getElementById('pinError').style.display = 'block';
+      }
+    });
+
+    function lockAdminMode() {
+      isAdmin = false;
+      closeAdminDrawer();
+      renderCatalog();
+      showToast('Modo Administrador bloqueado');
+    }
+
+    function openAdminDrawer() {
+      if (!requireAdmin()) return;
+      renderPhotoMapStatus();
+      renderStockLog();
+      document.getElementById('adminDrawer').classList.add('open');
+    }
+
+    function closeAdminDrawer() {
+      document.getElementById('adminDrawer').classList.remove('open');
+    }
+
+    function updateAdminStats() {
+      const btn = document.getElementById('adminToggleBtn');
+      const label = document.getElementById('adminLockLabel');
+      const banner = document.getElementById('adminBanner');
+
+      btn.classList.toggle('active', isAdmin);
+      label.textContent = isAdmin ? '🔓 Panel Admin' : '🔒 Modo Admin';
+      banner.classList.toggle('open', isAdmin);
+
+      if (!isAdmin) return;
+
+      let units = 0;
+      let value = 0;
+      for (const p of products) {
+        for (const v of p.variants || []) {
+          const s = Number(v.stock) || 0;
+          const pr = Number(v.price ?? p.price) || 0;
+          units += s;
+          value += s * pr;
+        }
+      }
+      document.getElementById('adminTotalUnits').textContent = units;
+      document.getElementById('adminTotalValue').textContent = formatARS(value);
+    }
+
+    function adjustVariantStock(productId, variantId, delta, reason) {
+      if (!requireAdmin()) return;
+      const p = products.find((x) => x.id === productId);
+      const v = p?.variants?.find((x) => x.id === variantId);
+      if (!p || !v) return;
+      const next = Math.max(0, (Number(v.stock) || 0) + delta);
+      v.stock = next;
+      saveProducts();
+      appendLog(`${reason}: ${delta > 0 ? '+' : ''}${delta} ${p.name} (${v.aroma}) → ${next}`);
+      renderCatalog();
+    }
+
+    function setVariantStockDirect(productId, variantId, value) {
+      if (!requireAdmin()) return;
+      const p = products.find((x) => x.id === productId);
+      const v = p?.variants?.find((x) => x.id === variantId);
+      if (!p || !v) return;
+      const prev = Number(v.stock) || 0;
+      const next = Math.max(0, Number(value) || 0);
+      v.stock = next;
+      saveProducts();
+      appendLog(`Stock directo: ${p.name} (${v.aroma}) ${prev} → ${next}`);
+      renderCatalog();
+    }
+
+    function updateVariantPrice(productId, variantId, value) {
+      if (!requireAdmin()) return;
+      const p = products.find((x) => x.id === productId);
+      const v = p?.variants?.find((x) => x.id === variantId);
+      if (!p || !v) return;
+      const next = Math.max(0, Number(value) || 0);
+      v.price = next;
+      saveProducts();
+      appendLog(`Precio: ${p.name} (${v.aroma}) → ${formatARS(next)}`);
+      renderCatalog();
+    }
+
+    function deductOrderFromStock() {
+      if (!requireAdmin()) return;
+      const entries = Object.entries(order).filter(([, qty]) => qty > 0);
+      if (!entries.length) return;
+
+      for (const [key, qty] of entries) {
+        const [productId, variantId] = key.split('::');
+        const p = products.find((x) => x.id === productId);
+        const v = p?.variants?.find((x) => x.id === variantId);
+        if (!p || !v) continue;
+        v.stock = Math.max(0, (Number(v.stock) || 0) - qty);
+        appendLog(`Pedido descontado: -${qty} ${p.name} (${v.aroma})`);
+      }
+      order = {};
+      saveProducts();
+      renderCatalog();
+      showToast('Pedido descontado del stock');
+    }
+
+    function changeAdminPin() {
+      if (!requireAdmin()) return;
+      const nextPin = document.getElementById('newPinInput').value.trim();
+      if (nextPin.length < 4) {
+        showToast('El PIN debe tener al menos 4 dígitos');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.PIN, nextPin);
+      document.getElementById('newPinInput').value = '';
+      showToast('PIN actualizado');
+    }
+
+    function exportBackupJSON() {
+      if (!requireAdmin()) return;
+      const payload = { brand: 'MarBella Aromas', exportedAt: new Date().toISOString(), products, stockLog };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MarBella_Stock_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON exportado');
+    }
+
+    function importBackupJSON(event) {
+      if (!requireAdmin()) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.products)) throw new Error('Formato inválido');
+          products = data.products;
+          stockLog = Array.isArray(data.stockLog) ? data.stockLog : stockLog;
+          saveProducts();
+          localStorage.setItem(STORAGE_KEYS.LOG, JSON.stringify(stockLog));
+          appendLog(`Respaldo JSON importado (${products.length} productos)`);
+          renderCatalog();
+          showToast('Respaldo restaurado');
+        } catch {
+          showToast('Archivo JSON inválido');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetToInitialStock() {
+      if (!requireAdmin()) return;
+      products = structuredClone(INITIAL_PRODUCTS);
+      saveProducts();
+      appendLog('Stock restaurado a valores base');
+      renderCatalog();
+      showToast('Stock base restaurado');
+    }
+
+    function handleLocalPhotosUpload(event) {
+      if (!requireAdmin()) return;
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      let done = 0;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          customPhotos[file.name] = reader.result;
+          const matchKey = Object.keys(PHOTO_MAP).find((k) => k.toUpperCase() === file.name.toUpperCase());
+          if (matchKey) customPhotos[matchKey] = reader.result;
+          try {
+            localStorage.setItem(STORAGE_KEYS.PHOTOS, JSON.stringify(customPhotos));
+          } catch {
+            showToast('Límite de almacenamiento local alcanzado');
+          }
+          done += 1;
+          if (done === files.length) {
+            renderPhotoMapStatus();
+            renderCatalog();
+            showToast(`${done} foto(s) vinculada(s)`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+
+    function clearCustomPhotos() {
+      if (!requireAdmin()) return;
+      customPhotos = {};
+      localStorage.removeItem(STORAGE_KEYS.PHOTOS);
+      renderPhotoMapStatus();
+      renderCatalog();
+      showToast('Respaldo local de fotos limpiado');
+    }
+
+    function renderPhotoMapStatus() {
+      const el = document.getElementById('photoMapStatus');
+      if (!el) return;
+      el.innerHTML = Object.entries(PHOTO_MAP)
+        .map(([file, info]) => {
+          const isLocal = Boolean(customPhotos[file]);
+          return `
+            <div class="photo-status-row">
+              <div style="min-width:0;">
+                <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${file}</div>
+                <div style="color:var(--muted);font-size:0.72rem;">${info.label}</div>
+              </div>
+              <span class="pill-mini ${isLocal ? 'local' : ''}">${isLocal ? 'Local OK' : 'CDN'}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderStockLog() {
+      const el = document.getElementById('stockLogList');
+      if (!el) return;
+      if (!stockLog.length) {
+        el.innerHTML = `<p style="color:var(--muted);font-size:0.8rem;">Sin movimientos registrados aún.</p>`;
+        return;
+      }
+      el.innerHTML = stockLog
+        .map(
+          (item) => `
+            <div class="photo-status-row">
+              <span>${item.text}</span>
+              <span style="color:var(--muted);font-size:0.72rem;white-space:nowrap;">${item.time}</span>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    function clearStockLog() {
+      if (!requireAdmin()) return;
+      stockLog = [];
+      localStorage.setItem(STORAGE_KEYS.LOG, '[]');
+      renderStockLog();
+      showToast('Historial limpiado');
+    }
+
+    function openLightbox(src, alt) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxImg').alt = alt;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function openLabelNoticeModal() {
+      document.getElementById('labelNoticeModal').classList.add('open');
+    }
+
+    function closeLabelNoticeModal() {
+      document.getElementById('labelNoticeModal').classList.remove('open');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function slugify(text) {
+      return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
+    function inferCategory(name) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('spray')) return 'Home Spray';
+      if (n.includes('difusor')) return 'Difusores';
+      return 'Velas';
+    }
+
+    function inferPhotoKey(name) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('destello')) return 'VELAS DESTELLO.jpg';
+      if (n.includes('lucero')) return 'VELA LUCERO.jpg';
+      if (n.includes('reflejo')) return 'VELA REFLEJO.jpg';
+      if (n.includes('resplandor')) return 'VELA RESPLANDOR.jpg';
+      if (n.includes('home glass')) return 'DIFUSORES HOME GLASS.jpg';
+      if (
+        n.includes('abundancia') ||
+        n.includes('armonia') ||
+        n.includes('armonía') ||
+        n.includes('calma') ||
+        n.includes('gratitud')
+      ) {
+        return 'VELAS INTENCIONES.jpg';
+      }
+      if (n.includes('eclipse')) return 'VELA ECLIPSE.jpg';
+      if (n.includes('flower') || n.includes('margarita')) return 'VELAS FLOWERS.jpg';
+      if (n.includes('home spray')) return 'HOME SPRAY.jpg';
+      if (n.includes('difusor home')) return 'DIFUSOR HOME.jpg';
+      if (n.includes('automovil') || n.includes('automóvil')) return 'DIFUSORES AUTOMOVIL.jpg';
+      return 'DIFUSOR HOME.jpg';
+    }
+
+    function parsePriceNumber(raw) {
+      const cleaned = String(raw || '').replace(/[^\d.,]/g, '').replace(/\./g, '').replace(',', '.');
+      return Math.round(Number(cleaned) || 0);
+    }
+
+    function parseStockCsv(csvText) {
+      const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) return null;
+
+      const headers = parseCsvLine(lines[0]).map((h) =>
+        h.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      );
+      const idxProducto = headers.findIndex((h) => h.includes('PRODUCTO'));
+      const idxFragancia = headers.findIndex((h) => h.includes('FRAGANCIA'));
+      const idxPresentacion = headers.findIndex((h) => h.includes('PRESENTACION'));
+      const idxColor = headers.findIndex((h) => h.includes('COLOR'));
+      const idxPrecio = headers.findIndex((h) => h.includes('PRECIO'));
+      const idxStock = headers.findIndex((h) => h.includes('STOCK'));
+      if (idxProducto === -1 || idxStock === -1) return null;
+
+      const map = new Map();
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        const name = (cols[idxProducto] || '').trim();
+        if (!name) continue;
+        const aroma = (cols[idxFragancia] || 'Única').trim();
+        const presentation = (cols[idxPresentacion] || '').trim();
+        const color = (cols[idxColor] || '').trim();
+        const price = parsePriceNumber(cols[idxPrecio]);
+        const stock = Math.max(0, parseInt(String(cols[idxStock] || '0').replace(/[^\d-]/g, ''), 10) || 0);
+
+        const base = INITIAL_PRODUCTS.find((ip) => ip.name.toLowerCase() === name.toLowerCase());
+        const prodId = base?.id || slugify(name);
+        if (!map.has(prodId)) {
+          map.set(prodId, {
+            id: prodId,
+            name: base?.name || name,
+            category: base?.category || inferCategory(name),
+            description: base?.description || '',
+            photoKey: base?.photoKey || inferPhotoKey(name),
+            price: price || base?.price || 0,
+            variants: [],
+          });
+        }
+        const prod = map.get(prodId);
+        const varKey = `${aroma.toUpperCase()}|${presentation.toUpperCase()}|${color.toUpperCase()}|${price}`;
+        const existingVar = prod.variants.find((v) => v._key === varKey);
+        if (existingVar) {
+          existingVar.stock += stock;
+        } else {
+          prod.variants.push({
+            id: `${prodId}-${prod.variants.length + 1}`,
+            _key: varKey,
+            aroma,
+            presentation,
+            color,
+            stock,
+            price: price || prod.price,
+          });
+        }
+      }
+
+      const result = Array.from(map.values()).map((p) => ({
+        ...p,
+        variants: p.variants.map(({ _key, ...rest }) => rest),
+      }));
+      return result.length ? result : null;
+    }
+
+    async function syncFromGoogleSheet() {
+      if (!GOOGLE_SHEET_CSV_URL) return;
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_CSV_URL}&t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const csvText = await res.text();
+        const parsed = parseStockCsv(csvText);
+        if (parsed && parsed.length) {
+          products = parsed;
+          renderCatalog();
+        }
+      } catch {
+        // Mantiene la base local si no hay conexión o CORS
+      }
+    }
+
+    renderFilters();
+    renderCatalog();
+    syncFromGoogleSheet();
+  </script>
+</body>
+</html>
